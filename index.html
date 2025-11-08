@@ -1,0 +1,61 @@
+<!-- ===== index.html ===== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hawk Aero | Home</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+
+  <!-- Header Placeholder -->
+  <div id="header-placeholder"></div>
+
+  <!-- Hero Section -->
+  <section class="hero"> ... </section>
+
+  <!-- ===== PRODUCT SECTION Placeholder ===== -->
+  <div id="product-section-placeholder"></div>
+
+  <!-- Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- JS -->
+  <script>
+    // Load Header
+    fetch("header.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("header-placeholder").innerHTML = html;
+        const script = document.createElement("script");
+        script.src = "header.js";
+        document.body.appendChild(script);
+      });
+
+    // Load Product Section
+    fetch("product-section.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("product-section-placeholder").innerHTML = html;
+
+        // Inject CSS & JS for product section
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "product-section.css";
+        document.head.appendChild(link);
+
+        const script = document.createElement("script");
+        script.src = "product-section.js";
+        document.body.appendChild(script);
+      });
+
+    // Load Footer
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById("footer-placeholder").innerHTML = html;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agri-Hawk Header</title>
+  <link rel="stylesheet" href="header.css" />
+</head>
+<body>
+  <header class="header">
+    <!-- Top black bar -->
+    <div class="top-bar">
+      <img src="./logo/header.png" alt="NEO by EULER" class="bar-logo" />
+    </div>
+
+    <div class="nav-wrapper">
+      <div class="brand" onclick="navigateTo('/')">
+        <img src="./logo/4.png" alt="Hawk Aero Logo" class="brand-logo" />
+      </div>
+
+      <!-- Desktop navigation -->
+      <nav class="nav">
+        <div class="menu-item" data-menu="product">
+          <button>Product ▾</button>
+          <div class="dropdown wide">
+            <div class="dropdown-card" onclick="navigateTo('/products')">
+              <img src="./pics/drone4.png" alt="Drone 10" />
+              <span>Agri-Hawk Drone 10</span>
+            </div>
+            <div class="dropdown-card" onclick="navigateTo('/products')">
+              <img src="./pics/drone1.avif" alt="Drone 30" />
+              <span>Agri-Hawk Drone 30</span>
+            </div>
+            <div class="dropdown-card" onclick="navigateTo('/contact')">
+              <img src="./pics/drone2.png" alt="Drone 80" />
+              <span>Agri-Hawk Drone 80</span>
+            </div>
+            <div class="dropdown-card" onclick="navigateTo('/products/h32x')">
+              <img src="./pics/drone3.png" alt="Drone 100" />
+              <span>Agri-Hawk Drone 100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-item" data-menu="network">
+          <button>Network ▾</button>
+          <div class="dropdown">
+            <div class="dropdown-card"><img src="ser.webp" alt=""><span>Showroom</span></div>
+            <div class="dropdown-card"><img src="show.webp" alt=""><span>Service</span></div>
+            <div class="dropdown-card"><img src="charge.webp" alt=""><span>Charging</span></div>
+          </div>
+        </div>
+
+        <div class="menu-item"><a href="/distributor">Become a Distributor</a></div>
+        <div class="menu-item"><a href="/contact">Contact Us</a></div>
+      </nav>
+
+      <div class="actions">
+        <button id="demoBtn" class="demo-btn">Get Demo →</button>
+        <select id="language">
+          <option>EN [English]</option>
+          <option>HI [Hindi]</option>
+          <option>KA [Kannada]</option>
+          <option>TE [Telugu]</option>
+          <option>TA [Tamil]</option>
+        </select>
+        <button id="mobileToggle" class="menu-toggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="/products">Product</a>
+    <a href="/distributor">Become a Distributor</a>
+    <a href="/contact">Contact Us</a>
+  </div>
+
+  <div id="demoModal" class="modal">
+    <div class="modal-box">
+      <button class="close-modal" id="closeModal">×</button>
+      <h2>Get Demo</h2>
+      <p class="sub">Fill in your details to schedule a test drive.</p>
+
+      <form action="http://localhost:5000/api/enquiry" method="post" class="demo-form">
+        <input type="text" name="firstName" placeholder="First Name*" required />
+        <input type="text" name="lastName" placeholder="Last Name*" required />
+        <input type="tel" name="mobileNumber" placeholder="Mobile Number*" required />
+        <input type="email" name="email" placeholder="Email*" required />
+        <select name="country" required>
+          <option value="">Select Country</option>
+          <option>India</option><option>United States</option>
+          <option>Germany</option><option>France</option><option>Australia</option>
+        </select>
+        <input type="text" name="city" placeholder="City*" required />
+        <input type="text" name="address" placeholder="Address" required />
+        <input type="text" name="postalCode" placeholder="Postal Code*" required />
+        <select name="product" required>
+          <option value="">Select a Product*</option>
+          <option>H32X (10L)</option><option>H60-4 (30L)</option>
+          <option>H120 (50L)</option><option>H200 (100L)</option>
+        </select>
+        <button type="submit">Enquire Now →</button>
+      </form>
+
+      <p class="note">
+        By clicking “Get Demo” you agree to our 
+        <a href="#" target="_blank">Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+
+  <script src="header.js"></script>
+
+  
+</body>
+</html>
